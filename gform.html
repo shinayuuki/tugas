@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GForm</title>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">MyBlog</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="gform.html">GForm</a></li>
+            <li><a href="profil.html">Profil</a></li>
+        </ul>
+    </nav>
+
+    <!-- FORM -->
+    <section class="form-section">
+        <h2>Isi Data Dulu Yaa</h2>
+
+        <!-- METHOD GET = tampil di URL -->
+        <form method="GET" action="">
+
+            <div class="form-group">
+                <label>Nama</label>
+                <input type="text" name="nama" placeholder="Masukkan nama" required>
+            </div>
+
+            <div class="form-group">
+                <label>NIM</label>
+                <input type="text" name="nim" placeholder="Masukkan NIM" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Masukkan password" required>
+            </div>
+
+            <button type="submit">Submit</button>
+        </form>
+    </section>
+
+</body>
+
+</html>

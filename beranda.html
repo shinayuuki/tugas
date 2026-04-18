@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda</title>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">MyBlog</div>
+        <ul class="nav-links">
+            <li><a href="beranda.html">Beranda</a></li>
+            <li><a href="gform.html">GForm</a></li>
+            <li><a href="profil.html">Profil</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <!-- BUTTON MUSIC -->
+        <button onclick="toggleMusic()" id="musicBtn" class="music-btn">Play</button>
+
+        <h1>M. Egan Pumantara</h1>
+        <p>cuma mas mas biasa</p>
+
+        <audio id="music">
+        <source src="audio/1.m4a" type="audio/mp3">
+    </audio>
+
+    </header>
+
+
+    <!-- ABOUT ME -->
+    <section class="about">
+        <h2>About Me</h2>
+        <p>
+            halo saya adalah mahasigma dari kampus Universitas mulawarman fakultas keguruan dan ilmu pendidikan prodi pendidikan komputer angkatan 2024 B
+        </p>
+    </section>
+
+    <!-- GALERI FOTO -->
+    <section class="gallery">
+        <h2>Galeri Saya</h2>
+
+        <div class="slider">
+
+            <!-- BUTTON -->
+            <button class="prev" onclick="prevSlide()">❮</button>
+
+            <div class="slides">
+                <div class="slide">
+                    <img src="foto/2.jpeg">
+                    <div class="caption">Maou-sama</div>
+                </div>
+
+                <div class="slide">
+                    <img src="foto/3.jpeg">
+                    <div class="caption">Makan Bareng</div>
+                </div>
+
+                <div class="slide">
+                    <img src="foto/5.jpeg">
+                    <div class="caption">Foto Studio</div>
+                </div>
+
+                <div class="slide">
+                    <img src="foto/6.jpeg">
+                    <div class="caption">Foto Studi 2</div>
+                </div>
+
+                <div class="slide">
+                    <img src="foto/7.jpeg">
+                    <div class="caption">Foto Studio 3</div>
+                </div>
+
+                <div class="slide">
+                    <img src="foto/8.jpeg">
+                    <div class="caption">Foto Rame - Rame DiSMK</div>
+                </div>
+
+                <div class="slide">
+                    <img src="foto/9.jpeg">
+                    <div class="caption">Lagi Nonton Konser Bareng Mantan Dulu</div>
+                </div>
+
+                <div class="slide">
+                    <img src="foto/10.jpeg">
+                    <div class="caption">Foto Gabut</div>
+                </div>
+
+                <div class="slide">
+                    <img src="foto/12.jpeg">
+                    <div class="caption">Lagi di Kelas, Presentasi</div>
+                </div>
+            </div>
+
+            <button class="next" onclick="nextSlide()">❯</button>
+
+        </div>
+    </section>
+
+    <!-- KEGIATAN -->
+    <section class="kegiatan">
+        <h2>Kegiatan Saya</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Gambar</th>
+                    <th>Deskripsi</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <tr>
+                    <td><img src="foto/11.jpeg" class="kegiatan-img"></td>
+                    <td>
+                        <ol>
+                            <li>
+                                <strong>Riding</strong>
+                                <ul>
+                                    <li>Saya suka riding apa lagi malam malam</li>
+                                    <li>Saya juga kalau riding gasuka rame rame sendiri lebih sigma</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="video">
+        <h2>Video Saya</h2>
+        <video controls>
+            <source src="video/multo - Cup Of Joe.mp4" type="video/mp4">
+            Browser tidak mendukung video.
+        </video>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h3>Kontak</h3>
+        <p>📞 08125-5599-9152</p>
+        <p>📧 eganpumantara1212@gmail.com</p>
+    </footer>
+
+</body>
+
+<script>
+    const music = document.getElementById("music");
+    const btn = document.getElementById("musicBtn");
+
+    function toggleMusic() {
+        if (music.paused) {
+            music.play();
+            btn.innerHTML = "Pause";
+        } else {
+            music.pause();
+            btn.innerHTML = "Play";
+        }
+    }
+</script>
+
+<script>
+    let index = 0;
+
+    function showSlide(i) {
+        const slides = document.querySelector('.slides');
+        const total = document.querySelectorAll('.slide').length;
+
+        if (i >= total) index = 0;
+        else if (i < 0) index = total - 1;
+        else index = i;
+
+        slides.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    function nextSlide() {
+        showSlide(index + 1);
+    }
+
+    function prevSlide() {
+        showSlide(index - 1);
+    }
+</script>
+
+</html>
